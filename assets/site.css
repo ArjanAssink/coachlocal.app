@@ -81,3 +81,13 @@ footer.site a { color: var(--muted); margin-right: 16px; }
   .promise { grid-template-columns: 1fr; }
   header.site nav a { margin-left: 14px; }
 }
+
+.doc h3 { font-size: 17px; margin: 24px 0 6px; }
+.doc ol { padding-left: 22px; }
+.doc .table { overflow-x: auto; margin: 12px 0; }
+.doc table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.doc th { color: var(--muted); font-weight: 600; font-size: 13px; }
+.doc .formula { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; font-variant-numeric: tabular-nums; }
+.doc ol.refs { font-size: 14px; color: var(--muted); }
+.doc ol.refs li { margin-bottom: 8px; }

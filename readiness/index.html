@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How readiness is worked out · Coach.local</title>
+  <meta name="description" content="How Coach.local turns last night's sleep, HRV and resting heart rate into a 0–100 recovery rating, how training load is read beside it, and the research behind both.">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="icon" href="/assets/icon-512.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="brand" href="/"><img src="/assets/icon-512.png" alt="">Coach.local</a>
+      <nav><a href="/readiness/">Readiness</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a></nav>
+    </header>
+
+    <main class="doc">
+      <h1>How readiness is worked out</h1>
+      <p class="updated">The method behind the Recovery card on the Today screen. Last updated 23 December 2026.</p>
+
+      <div class="summary">
+        <p><strong>In short:</strong> each morning Coach.local scores last night's sleep, HRV and resting heart rate against <em>your own</em> normal, adds them up to a rating out of 100, and compares that with your previous 60 nights. Separately, it compares your last week of training with the last six. The suggestion reads the two side by side. Everything is worked out on your iPhone from Apple Health; nothing is sent anywhere.</p>
+      </div>
+
+      <p>These are training insights, not medical advice. Coach.local does not diagnose anything, and a low rating is a prompt to listen to how you feel, not a verdict.</p>
+
+      <h2>Two reads, never one number</h2>
+      <ol>
+        <li><strong>Recovery:</strong> a 0–100 rating of last night against your own normal, then compared with your previous 60 rated nights: <em>above</em>, <em>about</em> or <em>below your usual</em>.</li>
+        <li><strong>Training load:</strong> the last 7 days of effort against the last 42.</li>
+        <li><strong>Suggestion:</strong> one rule for each combination of the two.</li>
+      </ol>
+      <p>Load is never mixed into the recovery number. HRV and resting heart rate already react to hard training, so adding load in would count it twice. Commercial wearables keep the two apart for the same reason, and HRV researchers warn against scores that blend behaviour into physiology [5][16].</p>
+
+      <h2>The recovery rating</h2>
+      <p>Each part scores 0 to 100 points. Feeling better than usual never scores above 100: being rested is the ceiling, not a bonus.</p>
+      <div class="table">
+      <table>
+        <thead><tr><th>Part</th><th>Compared with</th><th>Points</th><th>Weight</th></tr></thead>
+        <tbody>
+          <tr><td>Sleep</td><td>your typical night: the median of the last 90 days</td><td>100 at typical, falling to 0 at half of it</td><td>30</td></tr>
+          <tr><td>HRV</td><td>your normal over the 60 days before, on a log scale</td><td>100 within ±½ standard deviation, then 40 fewer per standard deviation</td><td>25</td></tr>
+          <tr><td>Resting heart rate</td><td>your normal over the 60 days before</td><td>the same</td><td>25</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>A night needs sleep plus HRV or resting heart rate to be rated. If one part has no data, it drops out and the others count for more.</p>
+
+      <h3>How the parts add up</h3>
+      <p>The rating is each part's points times its share of the weights, added together. With all three parts the weights are 30, 25 and 25 out of 80:</p>
+      <p class="formula">sleep 90 × 37.5% + HRV 100 × 31.25% + resting HR 50 × 31.25%<br>= 33.8 + 31.3 + 15.6 = 80.6, shown as <strong>81</strong></p>
+      <p>The app shows this sum for last night under the bars, and in full on the Recovery screen. Each bar is a part's <em>points</em> out of 100, never the measurement itself: "HRV 86" means 86 points, and the text beside the bar (such as "−6% vs normal") is the measurement.</p>
+
+      <h3>HRV and resting heart rate</h3>
+      <p>For each night, your <strong>normal</strong> is the average and spread (standard deviation) of the 60 days before it, once at least 14 days of readings exist. The night is then placed in your own spread:</p>
+      <ul>
+        <li><strong>Your own spread, not a fixed scale.</strong> HRV-guided training judges each value against the athlete's own day-to-day variation, not a population cut-off [1][2][3]. A 10% dip means little for someone whose HRV routinely swings 25%, and a lot for someone who varies 5%.</li>
+        <li><strong>A dead zone of half a standard deviation.</strong> Changes smaller than this are the <em>smallest worthwhile change</em> in the HRV literature: everyday noise [1][2]. Inside it the part scores 100. In a study of HRV-guided cycling training, the plan was kept while HRV stayed in that band and eased when it fell below [3].</li>
+        <li><strong>HRV on a log scale.</strong> HRV is skewed and its scatter grows with its size, so research analyses the logarithm [1][2][6]. That makes a 20% drop and a 25% rise equally far from normal.</li>
+        <li><strong>60 days.</strong> Long enough to estimate your spread, short enough to follow changes in fitness and the seasons; HRV4Training uses the same window for its normal range [5].</li>
+        <li><strong>A floor on the spread</strong> (about ±8% for HRV, 1.5 bpm for resting heart rate), so a very steady history doesn't turn a small wobble into a big deviation.</li>
+      </ul>
+
+      <h3>HRV from the night</h3>
+      <p>Apple Watch measures HRV (as SDNN) in short readings through the day and night. Research measures HRV at rest, usually on waking or during sleep [2], and Apple Watch HRV agrees reasonably with ECG at rest but much less during activity or stress [7][8]. So Coach.local takes each night's HRV as the average of the readings made <strong>between falling asleep and waking</strong>. Only on a day with no sleep in Health does it use the day's average.</p>
+
+      <h3>Sleep</h3>
+      <p>Sleep is scored against your typical night. Sleep loss impairs performance and recovery, but how much a single short night matters is not well established [9]. So the scale stays simple: points come off for sleeping less than usual, and none are added for sleeping more.</p>
+
+      <h3>Above, about or below your usual</h3>
+      <p>The number alone says little, because most nights score high. What tells nights apart is how last night compares with your previous 60 rated nights: within half a standard deviation of their average is <em>about your usual</em> (never a band narrower than ±3 points). Under 14 rated nights there is no comparison yet, and a rating more than two days old isn't used for today's suggestion. The line on the card shows the last seven rated nights against your usual.</p>
+      <p>When there is no recent rating, the app reads each signal on its own against the last 60 days instead (HRV again on a log scale), and the suggestion rests on those.</p>
+
+      <h2>Training load</h2>
+      <ul>
+        <li><strong>Effort</strong> is a heart-rate score per workout (Banister's TRIMP, using your resting and maximum heart rate). Without heart rate it falls back to an estimate from the activity and its duration.</li>
+        <li><strong>Acute</strong> and <strong>chronic</strong> load are 7-day and 42-day exponentially weighted averages of daily effort, which weigh recent days more, as the effect of training fades [11].</li>
+        <li>Their <strong>ratio</strong> is read in bands [10]: under 0.8 lighter than you're used to, 0.8–1.3 in line, 1.3–1.5 building, over 1.5 a spike.</li>
+      </ul>
+      <p><strong>What we don't claim:</strong> the ratio was once promoted as an injury predictor, but that link has been challenged on statistical grounds: acute load is part of chronic load, which creates spurious correlation [12][13], and later work argues the theory should be dropped [14] (others found the effect small in practice [15]). So Coach.local shows the ratio only as a description of how this week compares with the last six, never as a risk.</p>
+
+      <h2>The suggestion</h2>
+      <div class="table">
+      <table>
+        <thead><tr><th>Recovery</th><th>Load</th><th>Suggestion</th></tr></thead>
+        <tbody>
+          <tr><td>below usual</td><td>building or spiking</td><td>Consider easing off</td></tr>
+          <tr><td>below usual</td><td>anything else</td><td>An easy day may suit you</td></tr>
+          <tr><td>any</td><td>spiking</td><td>Consider holding back</td></tr>
+          <tr><td>above usual</td><td>building</td><td>Handling the extra load well</td></tr>
+          <tr><td>above usual</td><td>anything else</td><td>A good day to push</td></tr>
+          <tr><td>about usual</td><td>lighter</td><td>Room for a harder session</td></tr>
+          <tr><td>about usual</td><td>building</td><td>Keep an eye on how you feel</td></tr>
+          <tr><td>about usual</td><td>in line</td><td>Train as planned</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2>What was left out, and why</h2>
+      <ul>
+        <li><strong>A 7-day rolling HRV average as the daily score</strong> [1][3]. It tracks training status over weeks but needs several readings a week [4]; here the 60-night comparison does that job, and the daily rating still responds to one bad night.</li>
+        <li><strong>The day-to-day variation of HRV as a fatigue sign.</strong> Seen in a case study of two athletes [1], not yet confirmed.</li>
+        <li><strong>Sleep debt over several nights.</strong> Plausible, but the evidence on the dose is mixed [9].</li>
+        <li><strong>The weights</strong> (30, 25, 25) are judgement: no study gives weights for a combined score like this. The thresholds are the research defaults, not tuned to any one person.</li>
+      </ul>
+
+      <h2>References</h2>
+      <ol class="refs">
+        <li>Plews DJ, Laursen PB, Kilding AE, Buchheit M (2012). Heart rate variability in elite triathletes, is variation in variability the key to effective training? A case comparison. <em>Eur J Appl Physiol</em> 112(11):3729–41. <a href="https://pubmed.ncbi.nlm.nih.gov/22367011/">PubMed</a></li>
+        <li>Buchheit M (2014). Monitoring training status with HR measures: do all roads lead to Rome? <em>Front Physiol</em> 5:73. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3936188/">Full text</a></li>
+        <li>Javaloyes A, Sarabia JM, Lamberts RP, Moya-Ramon M (2019). Training prescription guided by heart-rate variability in cycling. <em>Int J Sports Physiol Perform</em> 14(1):23–32. <a href="https://pubmed.ncbi.nlm.nih.gov/29809080/">PubMed</a></li>
+        <li>Plews DJ et al. (2014). Monitoring training with heart-rate variability: how much compliance is needed for valid assessment? <em>Int J Sports Physiol Perform</em> 9(5):783–90. <a href="https://www.researchgate.net/publication/259319333">ResearchGate</a></li>
+        <li>Altini M. What's your normal range for heart rate variability (HRV)? HRV4Training. <a href="https://marcoaltini.substack.com/p/whats-your-normal-range-for-heart">Article</a></li>
+        <li>Australian Institute of Sport. Heart rate variability best-practice guide. <a href="https://www.ais.gov.au/__data/assets/pdf_file/0013/1130260/HRV-BPG_FINAL.pdf">PDF</a></li>
+        <li>Hernando D et al. (2018). Validation of the Apple Watch for heart rate variability measurements during relax and mental stress in healthy subjects. <em>Sensors</em> 18(8):2619. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6111985/">Full text</a></li>
+        <li>Validity of heart rate variability measured with Apple Watch Series 6 compared to laboratory measures (2025). <em>Sensors</em>. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12031371/">Full text</a></li>
+        <li>Fullagar HHK et al. (2015). Sleep and athletic performance: the effects of sleep loss on exercise performance, and physiological and cognitive responses to exercise. <em>Sports Med</em> 45(2):161–86. <a href="https://pubmed.ncbi.nlm.nih.gov/25315456/">PubMed</a></li>
+        <li>Gabbett TJ (2016). The training–injury prevention paradox: should athletes be training smarter and harder? <em>Br J Sports Med</em> 50(5):273–80.</li>
+        <li>Williams S, West S, Cross MJ, Stokes KA (2017). Better way to determine the acute:chronic workload ratio? <em>Br J Sports Med</em> 51(3):209–10.</li>
+        <li>Lolli L et al. (2019). Mathematical coupling causes spurious correlation within the conventional acute-to-chronic workload ratio calculations. <em>Br J Sports Med</em> 53(15):921–2. <a href="https://bjsm.bmj.com/content/53/15/921">Article</a></li>
+        <li>Impellizzeri FM et al. (2020). Acute:chronic workload ratio: conceptual issues and fundamental pitfalls. <em>Int J Sports Physiol Perform</em> 15(6):907–13.</li>
+        <li>Impellizzeri FM et al. (2021). What role do chronic workloads play in the acute to chronic workload ratio? Time to dismiss ACWR and its underlying theory. <em>Sports Med</em> 51. <a href="https://iris.univr.it/retrieve/e34cfb98-e922-4c2f-aab5-18583ab7e31b/Impellizzeri_What%20Role%20Do%20Chronic%20Workloads%20Play_SportMed_2021.pdf">PDF</a></li>
+        <li>Coyne JOC et al. (2019). Does mathematical coupling matter to the acute to chronic workload ratio? A case study from elite sport. <em>Int J Sports Physiol Perform</em>. <a href="https://ro.ecu.edu.au/ecuworkspost2013/7321/">Full text</a></li>
+        <li>WHOOP. What is the Recovery score, and how is it calculated? <a href="https://www.community.whoop.com/t/what-is-the-recovery-score-and-how-is-it-calculated/107">Article</a></li>
+      </ol>
+      <p class="updated">Coach.local is not affiliated with any of the companies or authors cited.</p>
+    </main>
+
+    <footer class="site">
+      <a href="/readiness/">How readiness works</a><a href="/privacy/">Privacy policy</a><a href="/support/">Support</a>
+      <p>Coach.local gives training insights, not medical advice.</p>
+    </footer>
+  </div>
+</body>
+</html>
